@@ -1,0 +1,81 @@
+version: "3.9"
+
+services:
+  # ── MySQL Database ───────────────────────────────────────────────────────────
+  db:
+    image: mysql:8.0
+    container_name: smartcity-db
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${DB_PASS:-02032007}
+      MYSQL_DATABASE:      ${DB_NAME:-smart_city_db}
+    volumes:
+      - db_data:/var/lib/mysql
+      - ./database/schema.sql:/docker-entrypoint-initdb.d/01-schema.sql
+      - ./database/triggers.sql:/docker-entrypoint-initdb.d/02-triggers.sql
+    ports:
+      - "3306:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p${DB_PASS:-02032007}"]
+      interval: 10s
+      timeout:  5s
+      retries:  10
+    networks:
+      - smartcity-net
+
+  # ── Node.js Backend ──────────────────────────────────────────────────────────
+  backend:
+    build:
+      context:    ./backend
+      dockerfile: Dockerfile
+    container_name: smartcity-backend
+    restart: unless-stopped
+    depends_on:
+      db:
+        condition: service_healthy
+    environment:
+      NODE_ENV:               production
+      PORT:                   5000
+      DB_HOST:                db
+      DB_PORT:                3306
+      DB_USER:                root
+      DB_PASS:                ${DB_PASS:-02032007}
+      DB_NAME:                ${DB_NAME:-smart_city_db}
+      JWT_ACCESS_SECRET:      ${JWT_ACCESS_SECRET:-change-me-access}
+      JWT_REFRESH_SECRET:     ${JWT_REFRESH_SECRET:-change-me-refresh}
+      JWT_ACCESS_EXPIRES:     15m
+      JWT_REFRESH_EXPIRES:    7d
+      CORS_ORIGINS:           ${CORS_ORIGINS:-http://localhost}
+      SIMULATION_API_KEY:     ${SIMULATION_API_KEY:-sim-dev-key-change-in-production}
+      LOG_LEVEL:              info
+    ports:
+      - "5000:5000"
+    volumes:
+      - backend_logs:/app/logs
+    networks:
+      - smartcity-net
+
+  # ── React Frontend (Nginx) ───────────────────────────────────────────────────
+  frontend:
+    build:
+      context:    ./frontend
+      dockerfile: Dockerfile
+      args:
+        REACT_APP_API_URL:    http://localhost/api/v1
+        REACT_APP_SOCKET_URL: http://localhost
+    container_name: smartcity-frontend
+    restart: unless-stopped
+    depends_on:
+      - backend
+    ports:
+      - "80:80"
+    networks:
+      - smartcity-net
+
+volumes:
+  db_data:
+  backend_logs:
+
+networks:
+  smartcity-net:
+    driver: bridge

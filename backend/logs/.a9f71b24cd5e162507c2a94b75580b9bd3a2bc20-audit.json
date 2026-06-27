@@ -1,0 +1,20 @@
+{
+    "keep": {
+        "days": true,
+        "amount": 30
+    },
+    "auditLog": "D:\\DESKTOP\\smart-city-project\\smart-city-project\\backend\\logs\\.a9f71b24cd5e162507c2a94b75580b9bd3a2bc20-audit.json",
+    "files": [
+        {
+            "date": 1782408946237,
+            "name": "D:\\DESKTOP\\smart-city-project\\smart-city-project\\backend\\logs\\error-2026-06-25.log",
+            "hash": "5ec92ba56d03097590c2a318190f8aab653674c2283c6a2c292f79ae3f0e7cfa"
+        },
+        {
+            "date": 1782412861933,
+            "name": "D:\\DESKTOP\\smart-city-project\\smart-city-project\\backend\\logs\\error-2026-06-26.log",
+            "hash": "191505d341295679e132e93a6b688927bf04dbbb039c45a60dda75cfceed38be"
+        }
+    ],
+    "hashType": "sha256"
+}

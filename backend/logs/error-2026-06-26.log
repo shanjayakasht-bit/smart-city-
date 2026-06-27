@@ -1,0 +1,44 @@
+2026-06-26 00:11:01 [error]: Error: Incorrect arguments to mysqld_stmt_execute
+    at PromisePool.execute (D:\DESKTOP\smart-city-project\smart-city-project\backend\node_modules\mysql2\lib\promise\pool.js:54:22)
+    at Object.list (D:\DESKTOP\smart-city-project\smart-city-project\backend\models\alertModel.js:45:33)
+    at D:\DESKTOP\smart-city-project\smart-city-project\backend\controllers\alertController.js:22:37
+    at D:\DESKTOP\smart-city-project\smart-city-project\backend\middlewares\errorHandler.js:33:21
+    at Layer.handleRequest (D:\DESKTOP\smart-city-project\smart-city-project\backend\node_modules\router\lib\layer.js:152:17)
+    at next (D:\DESKTOP\smart-city-project\smart-city-project\backend\node_modules\router\lib\route.js:157:13)
+    at validate (D:\DESKTOP\smart-city-project\smart-city-project\backend\middlewares\validate.js:18:5)
+    at Layer.handleRequest (D:\DESKTOP\smart-city-project\smart-city-project\backend\node_modules\router\lib\layer.js:152:17)
+    at next (D:\DESKTOP\smart-city-project\smart-city-project\backend\node_modules\router\lib\route.js:157:13)
+    at middleware (D:\DESKTOP\smart-city-project\smart-city-project\backend\node_modules\express-validator\lib\middlewares\check.js:16:13)
+2026-06-26 00:11:01 [error]: Error: Incorrect arguments to mysqld_stmt_execute
+    at PromisePool.execute (D:\DESKTOP\smart-city-project\smart-city-project\backend\node_modules\mysql2\lib\promise\pool.js:54:22)
+    at Object.getHistory (D:\DESKTOP\smart-city-project\smart-city-project\backend\models\alertModel.js:75:33)
+    at D:\DESKTOP\smart-city-project\smart-city-project\backend\controllers\alertController.js:64:38
+    at D:\DESKTOP\smart-city-project\smart-city-project\backend\middlewares\errorHandler.js:33:21
+    at Layer.handleRequest (D:\DESKTOP\smart-city-project\smart-city-project\backend\node_modules\router\lib\layer.js:152:17)
+    at next (D:\DESKTOP\smart-city-project\smart-city-project\backend\node_modules\router\lib\route.js:157:13)
+    at Route.dispatch (D:\DESKTOP\smart-city-project\smart-city-project\backend\node_modules\router\lib\route.js:117:3)
+    at handle (D:\DESKTOP\smart-city-project\smart-city-project\backend\node_modules\router\index.js:435:11)
+    at Layer.handleRequest (D:\DESKTOP\smart-city-project\smart-city-project\backend\node_modules\router\lib\layer.js:152:17)
+    at D:\DESKTOP\smart-city-project\smart-city-project\backend\node_modules\router\index.js:295:15
+2026-06-26 00:11:02 [error]: Error: Incorrect arguments to mysqld_stmt_execute
+    at PromisePool.execute (D:\DESKTOP\smart-city-project\smart-city-project\backend\node_modules\mysql2\lib\promise\pool.js:54:22)
+    at Object.list (D:\DESKTOP\smart-city-project\smart-city-project\backend\models\alertModel.js:45:33)
+    at D:\DESKTOP\smart-city-project\smart-city-project\backend\controllers\alertController.js:22:37
+    at D:\DESKTOP\smart-city-project\smart-city-project\backend\middlewares\errorHandler.js:33:21
+    at Layer.handleRequest (D:\DESKTOP\smart-city-project\smart-city-project\backend\node_modules\router\lib\layer.js:152:17)
+    at next (D:\DESKTOP\smart-city-project\smart-city-project\backend\node_modules\router\lib\route.js:157:13)
+    at validate (D:\DESKTOP\smart-city-project\smart-city-project\backend\middlewares\validate.js:18:5)
+    at Layer.handleRequest (D:\DESKTOP\smart-city-project\smart-city-project\backend\node_modules\router\lib\layer.js:152:17)
+    at next (D:\DESKTOP\smart-city-project\smart-city-project\backend\node_modules\router\lib\route.js:157:13)
+    at middleware (D:\DESKTOP\smart-city-project\smart-city-project\backend\node_modules\express-validator\lib\middlewares\check.js:16:13)
+2026-06-26 00:11:02 [error]: Error: Incorrect arguments to mysqld_stmt_execute
+    at PromisePool.execute (D:\DESKTOP\smart-city-project\smart-city-project\backend\node_modules\mysql2\lib\promise\pool.js:54:22)
+    at Object.getHistory (D:\DESKTOP\smart-city-project\smart-city-project\backend\models\alertModel.js:75:33)
+    at D:\DESKTOP\smart-city-project\smart-city-project\backend\controllers\alertController.js:64:38
+    at D:\DESKTOP\smart-city-project\smart-city-project\backend\middlewares\errorHandler.js:33:21
+    at Layer.handleRequest (D:\DESKTOP\smart-city-project\smart-city-project\backend\node_modules\router\lib\layer.js:152:17)
+    at next (D:\DESKTOP\smart-city-project\smart-city-project\backend\node_modules\router\lib\route.js:157:13)
+    at Route.dispatch (D:\DESKTOP\smart-city-project\smart-city-project\backend\node_modules\router\lib\route.js:117:3)
+    at handle (D:\DESKTOP\smart-city-project\smart-city-project\backend\node_modules\router\index.js:435:11)
+    at Layer.handleRequest (D:\DESKTOP\smart-city-project\smart-city-project\backend\node_modules\router\lib\layer.js:152:17)
+    at D:\DESKTOP\smart-city-project\smart-city-project\backend\node_modules\router\index.js:295:15
